@@ -585,26 +585,41 @@ body {
   flex: 0 0 48%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   padding: 5rem 4rem 5rem 5rem;
   position: relative;
   z-index: 10;
 }
 
-.ai-panels-wrap {
-  position: relative;
+/* Card stack container */
+.ai-stack-area {
   flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
 }
 
-.ai-panel {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+.ai-stack {
+  position: relative;
   width: 100%;
+  height: clamp(460px, 60vh, 560px);
+  perspective: 1200px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.ai-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: clamp(460px, 60vh, 560px);
+  background: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 2rem;
+  box-sizing: border-box;
   will-change: transform, opacity;
+  transform-origin: center bottom;
+  overflow: hidden;
 }
 
 .ai-panel__eyebrow {
@@ -619,12 +634,12 @@ body {
 
 .ai-panel__title {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.9rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: -0.04em;
   color: #f0f0f0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.95rem;
 }
 
 .ai-panel__title--accent {
@@ -635,10 +650,10 @@ body {
 }
 
 .ai-panel__body {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 0.96rem;
+  line-height: 1.58;
   color: rgba(255, 255, 255, 0.5);
-  max-width: 420px;
+  max-width: 100%;
 }
 
 /* Metric callout */
@@ -646,8 +661,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
+  margin-top: 1.35rem;
+  padding: 1rem 1.15rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.04);
   border-radius: 0.5rem;
@@ -748,17 +763,22 @@ body {
     padding: 3rem 1.5rem 4rem;
   }
 
-  .ai-panels-wrap {
-    position: relative;
-    height: auto;
+  .ai-stack-area {
+    flex: none;
   }
 
-  .ai-panel {
+  .ai-stack {
+    height: auto;
+    perspective: none;
+  }
+
+  .ai-card {
     position: relative;
-    top: auto;
-    transform: none;
+    inset: auto;
+    height: auto;
     opacity: 1 !important;
-    margin-bottom: 3rem;
+    transform: none !important;
+    margin-bottom: 1.5rem;
   }
 
   .ai-right {
