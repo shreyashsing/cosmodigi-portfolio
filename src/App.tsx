@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import InfiniteGallery from './components/ui/gallery-3d';
 import ServicesSection from './components/ui/services-section';
+import SplineSection from './components/ui/spline-section';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -441,6 +442,8 @@ export default function App() {
         </section>
 
         <ServicesSection />
+
+        <SplineSection />
 
         <section style={{ height: '100vh', background: '#0d0d0d' }} />
       </main>
